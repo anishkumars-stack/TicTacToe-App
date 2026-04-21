@@ -61,6 +61,16 @@ public class TicTacToe {
         return new int[]{row, col};
     }
 
+    public boolean isValidMove(int row, int col) {
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
+        if (board[row][col] != '-') {
+            return false;
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
         TicTacToe game = new TicTacToe();
         game.displayBoard();
@@ -68,6 +78,10 @@ public class TicTacToe {
         int slot = game.getSlotInput();
         int[] position = game.convertSlotToIndex(slot);
 
-        System.out.println("Row: " + position[0] + ", Column: " + position[1]);
+        if (game.isValidMove(position[0], position[1])) {
+            System.out.println("Valid move");
+        } else {
+            System.out.println("Invalid move");
+        }
     }
 }
