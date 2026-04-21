@@ -52,14 +52,22 @@ public class TicTacToe {
     public int getSlotInput() {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter slot number (1-9): ");
-        int slot = scanner.nextInt();
-        return slot;
+        return scanner.nextInt();
+    }
+
+    public int[] convertSlotToIndex(int slot) {
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
+        return new int[]{row, col};
     }
 
     public static void main(String[] args) {
         TicTacToe game = new TicTacToe();
         game.displayBoard();
+
         int slot = game.getSlotInput();
-        System.out.println("Selected Slot: " + slot);
+        int[] position = game.convertSlotToIndex(slot);
+
+        System.out.println("Row: " + position[0] + ", Column: " + position[1]);
     }
 }
